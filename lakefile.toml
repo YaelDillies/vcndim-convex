@@ -1,6 +1,6 @@
-name = "vcdim_convex_bound_fc"
+name = "VCNDimConvex"
 version = "0.1.0"
-defaultTargets = ["VCDimConvexFC"]
+defaultTargets = ["VCNDimConvex"]
 
 [[require]]
 name = "mathlib"
@@ -8,7 +8,4 @@ scope = "leanprover-community"
 rev = "v4.35.0"
 
 [[lean_lib]]
-name = "VCDimConvexFC"
-
-[[lean_lib]]
-name = "VCDimConvex"
+name = "VCNDimConvex"

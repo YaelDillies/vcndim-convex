@@ -838,7 +838,7 @@ All the results of this paper are formalised in Lean~4.
 \subsection{The development}
 
 The development \cite{repo} is a single Lean~4 project on Lean \lean{v4.33.1} and Mathlib. Its
-entry file \lean{VCDimConvexFC.lean} states the finiteness result and
+entry file \lean{VCNDimConvex.lean} states the finiteness result and
 Theorem~\ref{thm:infinite} in terms of an explicit Lean definition of $\VCn$, and
 the VC dimension of translates (\lean{HasAddVCDimLE}) is taken from \cite{meanfourier}. The
 sources contain no \lean{sorry}, no \lean{admit}, no custom \lean{axiom}, no
@@ -859,13 +859,13 @@ which implies $\mathrm{VC}_1(C)\le3$.
 \textbf{Result here} & \textbf{Lean declaration} \\
 \midrule
 \endhead
-Theorem~\ref{thm:main} & \lean{VCDimConvex.explicit\_bound\_general} \\
-Question~\ref{q:main}(a) & \lean{VCDimConvex.fc\_exists\_\allowbreak hasAddVCNDimAtMost\_\allowbreak n\_of\_convex\_rn\_add\_one} \\
-Theorem~\ref{thm:planar} & \lean{VCDimConvex.explicit\_bound\_one} \\
-Theorem~\ref{thm:three} & \lean{VCDimConvex.explicit\_bound\_123} \\
-Theorem~\ref{thm:below} & \lean{VCDimConvex.hasAddVCNDimAtMost\_\allowbreak two\_of\_convex} \\
+Theorem~\ref{thm:main} & \lean{VCNDimConvex.explicit\_bound\_general} \\
+Question~\ref{q:main}(a) & \lean{VCNDimConvex.fc\_exists\_\allowbreak hasAddVCNDimAtMost\_\allowbreak n\_of\_convex\_rn\_add\_one} \\
+Theorem~\ref{thm:planar} & \lean{VCNDimConvex.explicit\_bound\_one} \\
+Theorem~\ref{thm:three} & \lean{VCNDimConvex.explicit\_bound\_123} \\
+Theorem~\ref{thm:below} & \lean{VCNDimConvex.hasAddVCNDimAtMost\_\allowbreak two\_of\_convex} \\
 Proposition~\ref{prop:full} & \lean{not\_forall\_exposed\_full} \\
-Theorem~\ref{thm:infinite} & \lean{VCDimConvex.exists\_convex\_\allowbreak forall\_not\_\allowbreak hasAddVCNDimAtMost} \\
+Theorem~\ref{thm:infinite} & \lean{VCNDimConvex.exists\_convex\_\allowbreak forall\_not\_\allowbreak hasAddVCNDimAtMost} \\
 Lemma~\ref{lem:paraboloid} & \lean{paraboloidLift\_mem\_convexHull} \\
 Proposition~\ref{prop:shatter} & \lean{realizes\_of\_shattering} \\
 Corollary~\ref{cor:reduction} & \lean{hasAddVCNDimAtMost\_of\_label\_count\_side} \\
