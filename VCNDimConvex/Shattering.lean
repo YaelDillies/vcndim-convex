@@ -43,7 +43,6 @@ theorem convexLabels_eq_univ_of_shattering {n m : ℕ}
   intro S
   exact mem_convexLabels.mpr ⟨C, hC, realizes_of_shattering x y hxy S⟩
 
-/-- A strict count of convex labels gives the actual FC predicate. -/
 theorem hasAddVCNDimAtMost_of_label_count (n d : ℕ)
     (hcount : (convexLabels (n + 1) (d + 1)).card < 2 ^ ((d + 1) ^ (n + 1)))
     (C : Set (Point (n + 1))) (hC : Convex ℝ C) :

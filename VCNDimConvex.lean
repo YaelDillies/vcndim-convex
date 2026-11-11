@@ -10,7 +10,6 @@ public import VCNDimConvex.ConvexIndependentBound
 public import VCNDimConvex.ConvexIndependentGeneral
 public import VCNDimConvex.CramerSigns
 public import VCNDimConvex.DirectSignCount
-public import VCNDimConvex.FCStatement
 public import VCNDimConvex.FinitePolynomialEvaluation
 public import VCNDimConvex.HullEncoding
 public import VCNDimConvex.InfiniteDim

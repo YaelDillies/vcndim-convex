@@ -9,10 +9,7 @@ public import VCNDimConvex.Mathlib.Combinatorics.Additive.VCDim
 /-!
 # Finite additive arrays and convex labels
 
-These definitions implement the array-counting setup in section 1 of the
-VCₙ argument in `FCreportv1.html`, exploration 30. The additive VCₙ predicate
-is defined here with the same statement as `HasAddVCNDimAtMost` in Formal Conjectures
-(`FormalConjecturesForMathlib/Combinatorics/Additive/VCDim.lean`).
+These definitions implement the array-counting setup.
 -/
 
 @[expose] public section

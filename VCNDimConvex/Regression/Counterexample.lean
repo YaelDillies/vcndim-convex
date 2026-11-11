@@ -1,18 +1,3 @@
-/-
-Copyright 2026 The Formal Conjectures Authors.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
--/
 module
 
 public import VCNDimConvex.Basic
@@ -21,10 +6,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # A small counterexample to the convex additive-VC₂ bound in R3Euclidean
 
-This ports the v1 certificate to the pinned Formal Conjectures v4.33.1 environment.  It kernel-checks a convex
-polyhedron in `R3Euclidean`, defined by six halfspaces, whose four-point additive grid
-realizes all sixteen membership patterns under translation.  Consequently, its
-additive `VC₂` dimension is not at most one.
+This kernel-checks a convex polyhedron in `R3Euclidean`, defined by six halfspaces,
+whose four-point additive grid realizes all sixteen membership patterns under translation.
+Consequently, its additive `VC₂` dimension is not at most one.
 
 All coordinates and halfspace coefficients in the certificate are integers.
 -/
@@ -243,9 +227,6 @@ theorem not_hasAddVCNDimAtMost_two_one_of_convex_r3 :
   obtain ⟨C, hC, hnot⟩ := exists_convex_r3_not_hasAddVCNDimAtMost_two_one
   exact hnot (h hC)
 
-
-
-/-- The same certificate in the coordinate type used by the current FC declarations. -/
 theorem exists_convex_coordinate_not_hasAddVCNDimAtMost_two_one :
     ∃ C : Set (Point 3), Convex ℝ C ∧ ¬ HasAddVCNDimAtMost C 2 1 := by
   exact ⟨C, convex_C, fun h => h x y shattering_certificate⟩

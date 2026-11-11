@@ -2,19 +2,10 @@ module
 
 public import VCNDimConvex.Basic
 
-/-! The v2 zero-dimensional counterexample, using the actual FC definition. -/
-
 public section
 
 namespace VCNDimConvex.Regression.Zero
 
-/-- The `n = 0` instance of the research-open lemma
-`exists_hasAddVCNDimAtMost_n_of_convex_rn_add_one`
-("for every `n` there exists some `d` such that every convex set in `ℝ^{n+1}`
-has VCₙ dimension at most `d`") is false: for `n = 0` no `d` works, already
-for the one-point convex set `{0} ⊆ ℝ¹`.  The type `Fin 0 → Fin (d + 1)` is a
-singleton, so the empty grid and the translate selector
-`y s = 0` if `i₀ ∈ s`, else `1`, realize every membership pattern. -/
 theorem exists_hasAddVCNDimAtMost_n_of_convex_rn_add_one_n0_false :
     ¬ (∃ d : ℕ, ∀ C : Set (Fin (0 + 1) → ℝ),
       Convex ℝ C → HasAddVCNDimAtMost C 0 d) := by
