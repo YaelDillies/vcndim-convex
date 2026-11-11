@@ -43,23 +43,23 @@ theorem convexLabels_eq_univ_of_shattering {n m : ℕ}
   intro S
   exact mem_convexLabels.mpr ⟨C, hC, realizes_of_shattering x y hxy S⟩
 
-theorem hasAddVCNDimAtMost_of_label_count (n d : ℕ)
+theorem hasAddVCNDimLE_of_label_count (n d : ℕ)
     (hcount : (convexLabels (n + 1) (d + 1)).card < 2 ^ ((d + 1) ^ (n + 1)))
     (C : Set (Point (n + 1))) (hC : Convex ℝ C) :
-    HasAddVCNDimAtMost C n d := by
+    HasAddVCNDimLE C n d := by
   intro x y hxy
   have hfull := convexLabels_eq_univ_of_shattering hC x y hxy
   simp [hfull] at hcount
 
 /-- The side-length version keeps the off-by-one conversion explicit. -/
-theorem hasAddVCNDimAtMost_of_label_count_side (n m : ℕ) (hm : 0 < m)
+theorem hasAddVCNDimLE_of_label_count_side (n m : ℕ) (hm : 0 < m)
     (hcount : (convexLabels (n + 1) m).card < 2 ^ (m ^ (n + 1)))
     (C : Set (Point (n + 1))) (hC : Convex ℝ C) :
-    HasAddVCNDimAtMost C n (m - 1) := by
+    HasAddVCNDimLE C n (m - 1) := by
   cases m with
   | zero => omega
   | succ d =>
     simpa only [Nat.succ_sub_one] using
-      hasAddVCNDimAtMost_of_label_count n d hcount C hC
+      hasAddVCNDimLE_of_label_count n d hcount C hC
 
 end VCNDimConvex

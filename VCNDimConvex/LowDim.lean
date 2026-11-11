@@ -23,7 +23,7 @@ theorem convex_unitInterval1 : Convex ℝ unitInterval1 := by
   constructor <;> nlinarith
 
 /-- Translates of `[0, 1]` shatter the grid `{0, 1}`, so its `VC₁` dimension is not at most `1`. -/
-theorem not_hasAddVCNDimAtMost_unitInterval1 : ¬ HasAddVCNDimAtMost unitInterval1 1 1 := by
+theorem not_hasAddVCNDimLE_unitInterval1 : ¬ HasAddVCNDimLE unitInterval1 1 1 := by
   classical
   intro h
   let z : Fin 1 → Fin 2 := fun _ => 0
@@ -39,8 +39,8 @@ theorem not_hasAddVCNDimAtMost_unitInterval1 : ¬ HasAddVCNDimAtMost unitInterva
     simp [unitInterval1, y, z, o, hz, ho] at *
 
 /-- No convex set in `ℝ²` has `VC₂` dimension `2`: grids of side `2` are never shattered. -/
-theorem hasAddVCNDimAtMost_two_one_of_convex (C : Set (Point 2)) (hC : Convex ℝ C) :
-    HasAddVCNDimAtMost C 2 1 := by
+theorem hasAddVCNDimLE_two_one_of_convex (C : Set (Point 2)) (hC : Convex ℝ C) :
+    HasAddVCNDimLE C 2 1 := by
   intro x y hxy
   let e : Fin 4 ≃ (Fin 2 → Fin 2) := (finFunctionFinEquiv (m := 2) (n := 2)).symm
   refine not_shatter_four hC (a := fun j => ∑ k, x k (e j k)) fun s => ⟨y (e '' s), fun j => ?_⟩

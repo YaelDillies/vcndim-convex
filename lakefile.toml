@@ -3,9 +3,8 @@ version = "0.1.0"
 defaultTargets = ["VCNDimConvex"]
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-rev = "dc2a600cfb9d99eb348ee7cb84b28167ad205265"
+name = "AddCombi"
+git = "https://github.com/leanprover-community/add-combi"
 
 [[lean_lib]]
 name = "VCNDimConvex"

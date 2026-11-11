@@ -216,8 +216,8 @@ private noncomputable abbrev toCoords : R3Euclidean ≃ₗ[ℝ] R3 :=
   (EuclideanSpace.equiv (Fin 3) ℝ).toLinearEquiv
 
 /-- A convex polyhedron in `R3Euclidean` whose additive `VC₂` dimension is not at most one. -/
-theorem exists_convex_r3_not_hasAddVCNDimAtMost_two_one :
-    ∃ C : Set R3Euclidean, Convex ℝ C ∧ ¬ HasAddVCNDimAtMost C 2 1 := by
+theorem exists_convex_r3_not_hasAddVCNDimLE_two_one :
+    ∃ C : Set R3Euclidean, Convex ℝ C ∧ ¬ HasAddVCNDimLE C 2 1 := by
   refine ⟨toCoords ⁻¹' C, convex_C.linear_preimage toCoords.toLinearMap, ?_⟩
   intro h
   apply h (fun k j ↦ toCoords.symm (x k j)) (fun s ↦ toCoords.symm (y s))
@@ -227,16 +227,16 @@ theorem exists_convex_r3_not_hasAddVCNDimAtMost_two_one :
   simpa only [map_add, map_sum, LinearEquiv.apply_symm_apply] using
     shattering_certificate i s
 
-/-- The negation of `hasAddVCNDimAtMost_two_one_of_convex_r3`. -/
-theorem not_hasAddVCNDimAtMost_two_one_of_convex_r3 :
+/-- The negation of `hasAddVCNDimLE_two_one_of_convex_r3`. -/
+theorem not_hasAddVCNDimLE_two_one_of_convex_r3 :
     ¬ (∀ {C : Set R3Euclidean} (_hC : Convex ℝ C),
-      HasAddVCNDimAtMost C 2 1) := by
+      HasAddVCNDimLE C 2 1) := by
   intro h
-  obtain ⟨C, hC, hnot⟩ := exists_convex_r3_not_hasAddVCNDimAtMost_two_one
+  obtain ⟨C, hC, hnot⟩ := exists_convex_r3_not_hasAddVCNDimLE_two_one
   exact hnot (h hC)
 
-theorem exists_convex_coordinate_not_hasAddVCNDimAtMost_two_one :
-    ∃ C : Set (Point 3), Convex ℝ C ∧ ¬ HasAddVCNDimAtMost C 2 1 := by
+theorem exists_convex_coordinate_not_hasAddVCNDimLE_two_one :
+    ∃ C : Set (Point 3), Convex ℝ C ∧ ¬ HasAddVCNDimLE C 2 1 := by
   exact ⟨C, convex_C, fun h => h x y shattering_certificate⟩
 
 end VCNDimConvex.Regression.Counterexample

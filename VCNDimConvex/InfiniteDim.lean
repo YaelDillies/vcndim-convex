@@ -92,8 +92,8 @@ lemma paraboloidLift_shatterBase_mem_iff (d : ℕ) (S : Set (Fin n → Fin (d + 
   exact Fin.ext (by exact_mod_cast congrFun hinit k)
 
 /-- There is a convex set in `ℝ^(n+2)` of infinite additive VCₙ dimension. -/
-theorem exists_convex_forall_not_hasAddVCNDimAtMost (n : ℕ) :
-    ∃ C : Set (Fin (n + 2) → ℝ), Convex ℝ C ∧ ∀ d, ¬ HasAddVCNDimAtMost C n d := by
+theorem exists_convex_forall_not_hasAddVCNDimLE (n : ℕ) :
+    ∃ C : Set (Fin (n + 2) → ℝ), Convex ℝ C ∧ ∀ d, ¬ HasAddVCNDimLE C n d := by
   refine ⟨infiniteVCNSet n, convex_convexHull ℝ _, fun d hd => hd
     (fun k j => Pi.single k.castSucc.castSucc (j : ℝ) + Pi.single (Fin.last (n + 1)) ((j : ℝ) ^ 2))
     (fun S => Pi.single (Fin.last n).castSucc (shatterLabel n ⟨d, S⟩) +

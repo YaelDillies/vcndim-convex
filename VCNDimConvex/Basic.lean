@@ -1,10 +1,10 @@
 module
 
+public import AddCombi.VCDim.Additive.VCNDim
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Tactic
-public import VCNDimConvex.Mathlib.Combinatorics.Additive.VCDim
 
 /-!
 # Finite additive arrays and convex labels
@@ -17,21 +17,6 @@ These definitions implement the array-counting setup.
 section VCNDim
 
 variable {G : Type*} [AddCommGroup G]
-
-/-- A set `A` in an abelian group has VCₙ dimension at most `d` iff one cannot find two sequences
-`x` and `y` of elements indexed by `[n] × [d + 1]` and `2 ^ [d + 1]ⁿ` respectively such that
-`y s + ∑ k, x (k, i k) ∈ A ↔ i ∈ s` for all `i ∈ [d + 1]ⁿ`, `s ⊆ [d + 1]ⁿ`. -/
-def HasAddVCNDimAtMost (A : Set G) (n d : ℕ) : Prop :=
-  ∀ (x : Fin n → Fin (d + 1) → G) (y : Set (Fin n → Fin (d + 1)) → G),
-    ¬ ∀ i s, y s + ∑ k, x k (i k) ∈ A ↔ i ∈ s
-
-theorem HasAddVCNDimAtMost.mono {A : Set G} {n d d' : ℕ} (h : HasAddVCNDimAtMost A n d)
-    (hdd' : d ≤ d') : HasAddVCNDimAtMost A n d' := by
-  intro x y hxy
-  let e : Fin (d + 1) → Fin (d' + 1) := Fin.castLE (by omega)
-  refine h (fun k j => x k (e j)) (fun S => y ((fun i => e ∘ i) '' S)) fun i S =>
-    (hxy (e ∘ i) _).trans ?_
-  exact ((Fin.castLE_injective _).comp_left).mem_set_image
 
 open scoped Pointwise in
 /-- If the translates of `A` shatter `S`, then any injective family of points of `S` is shattered
@@ -66,8 +51,8 @@ theorem shatters_range_of_forall_exists_translate {A : Set G} {ι : Type*} {a : 
     exact ⟨⟨j, rfl⟩, (ht j).mpr hz⟩
 
 /-- The VC₁ dimension is at most the VC dimension. -/
-theorem HasAddVCDimLE.hasAddVCNDimAtMost_one {A : Set G} {d : ℕ} (h : HasAddVCDimLE d A) :
-    HasAddVCNDimAtMost A 1 d := by
+theorem HasAddVCDimLE.hasAddVCNDimLE_one {A : Set G} {d : ℕ} (h : HasAddVCDimLE d A) :
+    HasAddVCNDimLE A 1 d := by
   intro x y hxy
   obtain ⟨hinj, hS⟩ := shatters_range_of_forall_exists_translate (A := A) (a := fun j => x 0 j)
     fun s => ⟨y {i | i 0 ∈ s}, fun j => by simpa using hxy (fun _ => j) {i | i 0 ∈ s}⟩

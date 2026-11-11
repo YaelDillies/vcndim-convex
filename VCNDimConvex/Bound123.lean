@@ -104,8 +104,8 @@ theorem card_convexLabels_lt_124 : (convexLabels 3 124).card < 2 ^ (124 ^ 3) := 
 
 /-- Every convex set in `ℝ³` has additive VC₂ dimension at most `123`. -/
 theorem explicit_bound_123 (C : Set (Point 3)) (hC : Convex ℝ C) :
-    HasAddVCNDimAtMost C 2 123 :=
-  hasAddVCNDimAtMost_of_label_count_side 2 124 (by norm_num)
+    HasAddVCNDimLE C 2 123 :=
+  hasAddVCNDimLE_of_label_count_side 2 124 (by norm_num)
     (by rw [show 2 + 1 = 3 from rfl]; exact card_convexLabels_lt_124) C hC
 
 end VCNDimConvex

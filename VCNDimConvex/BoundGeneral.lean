@@ -228,10 +228,10 @@ theorem card_convexLabels_lt_general (n : ℕ) (hn : 2 ≤ n) :
 /-- Every convex set in `ℝ^(n+1)`, `n ≥ 1`, has additive VCₙ dimension at most
 `2^(2^(n+1)+2) - 1`. For `n = 1` this follows from the planar bound `3`. -/
 theorem explicit_bound_general (n : ℕ) (hn : n ≠ 0) (C : Set (Point (n + 1)))
-    (hC : Convex ℝ C) : HasAddVCNDimAtMost C n (2 ^ (2 ^ (n + 1) + 2) - 1) := by
+    (hC : Convex ℝ C) : HasAddVCNDimLE C n (2 ^ (2 ^ (n + 1) + 2) - 1) := by
   obtain rfl | hn := (show n = 1 ∨ 2 ≤ n by omega)
-  · exact (explicit_bound_one C hC).hasAddVCNDimAtMost_one.mono (by norm_num)
-  exact hasAddVCNDimAtMost_of_label_count_side n _ (by positivity)
+  · exact (explicit_bound_one C hC).hasAddVCNDimLE_one.mono (by norm_num)
+  exact hasAddVCNDimLE_of_label_count_side n _ (by positivity)
     (card_convexLabels_lt_general n hn) C hC
 
 end VCNDimConvex

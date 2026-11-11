@@ -6,15 +6,15 @@ public section
 
 namespace VCNDimConvex.Regression.Zero
 
-theorem exists_hasAddVCNDimAtMost_n_of_convex_rn_add_one_n0_false :
+theorem exists_hasAddVCNDimLE_n_of_convex_rn_add_one_n0_false :
     ¬ (∃ d : ℕ, ∀ C : Set (Fin (0 + 1) → ℝ),
-      Convex ℝ C → HasAddVCNDimAtMost C 0 d) := by
+      Convex ℝ C → HasAddVCNDimLE C 0 d) := by
   classical
   rintro ⟨d, hd⟩
   let C : Set (Fin 1 → ℝ) := {0}
   have hC : Convex ℝ C := convex_singleton 0
   have h := hd C hC
-  unfold HasAddVCNDimAtMost at h
+  unfold HasAddVCNDimLE at h
   let i₀ : Fin 0 → Fin (d + 1) := fun i => Fin.elim0 i
   let x : Fin 0 → Fin (d + 1) → (Fin 1 → ℝ) := fun i => Fin.elim0 i
   let y : Set (Fin 0 → Fin (d + 1)) → (Fin 1 → ℝ) :=

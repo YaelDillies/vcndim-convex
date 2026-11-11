@@ -90,8 +90,8 @@ theorem not_convexIndependentOn_univ_side_three {n : ℕ} (hn : 1 ≤ n)
   exact ⟨ν, by simp, fun y hy => hν y (mem_erase.mpr ⟨hy, mem_univ y⟩)⟩
 
 /-- **Every convex set in `ℝⁿ` has `VCₙ` dimension at most `2`.** -/
-theorem hasAddVCNDimAtMost_two_of_convex {n : ℕ} (hn : 1 ≤ n) (C : Set (Point n))
-    (hC : Convex ℝ C) : HasAddVCNDimAtMost C n 2 := by
+theorem hasAddVCNDimLE_two_of_convex {n : ℕ} (hn : 1 ≤ n) (C : Set (Point n))
+    (hC : Convex ℝ C) : HasAddVCNDimLE C n 2 := by
   classical
   intro x y hxy
   have h := not_convexIndependentOn_univ_side_three hn x

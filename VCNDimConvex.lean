@@ -15,8 +15,6 @@ public import VCNDimConvex.HullEncoding
 public import VCNDimConvex.InfiniteDim
 public import VCNDimConvex.LabelCount
 public import VCNDimConvex.LowDim
-public import VCNDimConvex.Mathlib.Combinatorics.Additive.VCDim
-public import VCNDimConvex.Mathlib.Combinatorics.SetFamily.VCDim
 public import VCNDimConvex.MinorHullRecovery
 public import VCNDimConvex.MinorIndependence
 public import VCNDimConvex.MinorSignPatterns
