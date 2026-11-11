@@ -76,7 +76,7 @@ theorem polynomialEvaluation_monomial_mem_of_pure_power_relations
       polynomialEvaluation x (MvPolynomial.monomial a 1) ∈ boundedMonomialSpan x q := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a han
       by_cases ha : ∀ j, a j < q
       · exact polynomialEvaluation_monomial_mem_of_bounded x q a ha

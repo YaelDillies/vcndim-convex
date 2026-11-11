@@ -120,8 +120,10 @@ private lemma mem_y_add_Z_0_iff (s : Set (Fin 2 → Fin 2)) :
     by_cases h10 : i10 ∈ s <;>
     by_cases h01 : i01 ∈ s <;>
     by_cases h11 : i11 ∈ s <;>
-    norm_num [y, Z, C, halfspace, lin, point, Matrix.cons_val_two,
-      h00, h10, h01, h11]
+    simp only [y, Z, C, halfspace, lin, point, h00, h10, h01, h11, ite_true, ite_false,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.add_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two] <;>
+    norm_num
 
 private lemma mem_y_add_Z_1_iff (s : Set (Fin 2 → Fin 2)) :
     y s + Z 1 ∈ C ↔ i10 ∈ s := by
@@ -130,8 +132,10 @@ private lemma mem_y_add_Z_1_iff (s : Set (Fin 2 → Fin 2)) :
     by_cases h10 : i10 ∈ s <;>
     by_cases h01 : i01 ∈ s <;>
     by_cases h11 : i11 ∈ s <;>
-    norm_num [y, Z, C, halfspace, lin, point, Matrix.cons_val_two,
-      h00, h10, h01, h11]
+    simp only [y, Z, C, halfspace, lin, point, h00, h10, h01, h11, ite_true, ite_false,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.add_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two] <;>
+    norm_num
 
 private lemma mem_y_add_Z_2_iff (s : Set (Fin 2 → Fin 2)) :
     y s + Z 2 ∈ C ↔ i01 ∈ s := by
@@ -140,8 +144,10 @@ private lemma mem_y_add_Z_2_iff (s : Set (Fin 2 → Fin 2)) :
     by_cases h10 : i10 ∈ s <;>
     by_cases h01 : i01 ∈ s <;>
     by_cases h11 : i11 ∈ s <;>
-    norm_num [y, Z, C, halfspace, lin, point, Matrix.cons_val_two,
-      h00, h10, h01, h11]
+    simp only [y, Z, C, halfspace, lin, point, h00, h10, h01, h11, ite_true, ite_false,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.add_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two] <;>
+    norm_num
 
 private lemma mem_y_add_Z_3_of_mem (s : Set (Fin 2 → Fin 2))
     (h11 : i11 ∈ s) : y s + Z 3 ∈ C := by
@@ -149,9 +155,10 @@ private lemma mem_y_add_Z_3_of_mem (s : Set (Fin 2 → Fin 2))
   by_cases h01 : i01 ∈ s <;>
     by_cases h10 : i10 ∈ s <;>
     by_cases h00 : i00 ∈ s <;>
-    norm_num [y, Z, C, halfspace, lin, point, Matrix.cons_val_two,
-      Matrix.cons_val_three,
-      h00, h10, h01, h11]
+    simp only [y, Z, C, halfspace, lin, point, h00, h10, h01, h11, ite_true, ite_false,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.add_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three] <;>
+    norm_num
 
 private lemma mem_y_add_Z_3_of_not_mem (s : Set (Fin 2 → Fin 2))
     (h11 : i11 ∉ s) : y s + Z 3 ∉ C := by
@@ -159,9 +166,10 @@ private lemma mem_y_add_Z_3_of_not_mem (s : Set (Fin 2 → Fin 2))
   by_cases h01 : i01 ∈ s <;>
     by_cases h10 : i10 ∈ s <;>
     by_cases h00 : i00 ∈ s <;>
-    norm_num [y, Z, C, halfspace, lin, point, Matrix.cons_val_two,
-      Matrix.cons_val_three,
-      h00, h10, h01, h11]
+    simp only [y, Z, C, halfspace, lin, point, h00, h10, h01, h11, ite_true, ite_false,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Pi.add_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three] <;>
+    norm_num
 
 private lemma mem_y_add_Z_3_iff (s : Set (Fin 2 → Fin 2)) :
     y s + Z 3 ∈ C ↔ i11 ∈ s := by

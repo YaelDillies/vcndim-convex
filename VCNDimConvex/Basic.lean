@@ -42,7 +42,7 @@ theorem exists_translate_of_shatters {A S : Set G} (hS : Shatters {t +ᵥ A | t 
   obtain ⟨_, ⟨t, rfl⟩, hD⟩ := hS (show a '' s ⊆ S by rintro _ ⟨j, -, rfl⟩; exact haS j)
   refine ⟨-t, fun j => ?_⟩
   have := congrArg (a j ∈ ·) hD
-  simp only [Set.inf_eq_inter, Set.mem_inter_iff, haS j, true_and, ha.mem_set_image] at this
+  simp only [Set.mem_inter_iff, haS j, true_and, ha.mem_set_image] at this
   rw [Set.mem_vadd_set_iff_neg_vadd_mem, vadd_eq_add] at this
   exact Iff.of_eq this
 
@@ -56,7 +56,7 @@ theorem shatters_range_of_forall_exists_translate {A : Set G} {ι : Type*} {a : 
     simpa [eq_comm] using ((ht j').symm.trans (by rw [← hjj'])).trans (ht j)
   obtain ⟨t, ht⟩ := hshat (a ⁻¹' B)
   refine ⟨-t +ᵥ A, ⟨-t, rfl⟩, Set.ext fun z => ?_⟩
-  simp only [Set.inf_eq_inter, Set.mem_inter_iff, Set.mem_range, Set.mem_vadd_set_iff_neg_vadd_mem,
+  simp only [Set.mem_inter_iff, Set.mem_range, Set.mem_vadd_set_iff_neg_vadd_mem,
     neg_neg, vadd_eq_add]
   constructor
   · rintro ⟨⟨j, rfl⟩, hj⟩
