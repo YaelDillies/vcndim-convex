@@ -71,6 +71,8 @@ gives the much smaller bound 123.
 `VCDimConvex/Basic.lean` reproduces the relevant Formal Conjectures
 definition under the repository's Apache-2.0 license and record the pinned source above.
 
-## AI usage disclosure
+## Credits and AI use
 
-This formalization and repository packaging were developed under the direction of Kenta Kitamura ([KitaKen1 on GitHub](https://github.com/KitaKen1)), with assistance from OpenAI's ChatGPT GPT-6 Astra and Codex GPT-6 Astra.
+The formalization was originally developed by [Kenta Kitamura](https://github.com/KitaKen1)
+using ChatGPT GPT-6 Astra and Codex GPT-6 Astra. It was further cleaned up and integrated
+with other libraries by Yaël Dillies using various versions of Claude.
