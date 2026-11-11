@@ -56,7 +56,7 @@ theorem exists_polynomial_eval_delta [Fintype τ] [DecidableEq τ]
   by_cases hba : b = a
   · subst b
     simp [hP]
-  · rw [if_neg hba, map_prod]
+  · rw [ite_eq_right hba, map_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ ⟨b, hba⟩) (hP ⟨b, hba⟩).2
 
 /-- Every function on a finite family of distinct points is a polynomial evaluation. -/

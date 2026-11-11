@@ -62,7 +62,7 @@ theorem polynomialEvaluation_monomial_mul (x : τ → σ → K) (a : σ →₀ �
         polynomialEvaluation x (MvPolynomial.monomial (a + b) (P.coeff b)) := by
   classical
   conv_lhs => rw [MvPolynomial.as_sum P]
-  simp only [Finset.mul_sum, MvPolynomial.monomial_mul, one_mul, map_sum]
+  simp only [Finset.mul_sum, MvPolynomial.monomial_mul_monomial, one_mul, map_sum]
 
 /-- Pure-power equations reduce every monomial by induction on total degree. -/
 theorem polynomialEvaluation_monomial_mem_of_pure_power_relations
@@ -94,7 +94,7 @@ theorem polynomialEvaluation_monomial_mem_of_pure_power_relations
         simp only [polynomialEvaluation_apply, map_mul]
         rw [← hx t j, ← MvPolynomial.eval_X (f := x t) j, ← map_pow, ← map_mul]
         congr 1
-        rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.monomial_mul, one_mul, hdecomp]
+        rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.monomial_mul_monomial, one_mul, hdecomp]
       rw [heval, polynomialEvaluation_monomial_mul]
       apply Submodule.sum_mem
       intro c hc

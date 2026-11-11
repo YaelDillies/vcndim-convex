@@ -40,7 +40,7 @@ theorem exists_nonsingular_row_restriction {ρ κ : Type*} [Fintype ρ] [Fintype
     change LinearIndependent ℝ (fun i j => A (c (e i)) j)
     simpa [Matrix.row, Function.comp_def] using! hli.comp e e.injective
   exact ⟨r, isUnit_iff_ne_zero.mp
-    ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_rows_iff_isUnit.mp hr))⟩
+    ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_row_iff_isUnit.mp hr))⟩
 
 /-- Equality of signs of every row-subset minor, allowing arbitrary column choices. -/
 def SameMinorSigns {ρ ι : Type*} (A B : Matrix ρ ι ℝ) : Prop := by

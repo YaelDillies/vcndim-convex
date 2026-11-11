@@ -24,7 +24,7 @@ theorem signCode_eq_iff (a b : ℝ) :
     signCode a = signCode b ↔ (a < 0 ↔ b < 0) ∧ (a = 0 ↔ b = 0) := by
   by_cases ha : a < 0 <;> by_cases hb : b < 0 <;>
     by_cases ha0 : a = 0 <;> by_cases hb0 : b = 0 <;>
-      simp_all only [signCode] <;> norm_num at * <;> decide
+      simp_all only [signCode] <;> norm_num at *
 
 theorem nonneg_iff_of_signCode_eq {a b : ℝ} (h : signCode a = signCode b) :
     0 ≤ a ↔ 0 ≤ b := by

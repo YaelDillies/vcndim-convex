@@ -30,9 +30,9 @@ theorem isClosed_polynomialWeakSignRegion (f : ι → MvPolynomial σ ℝ) (s : 
   apply isClosed_iInter
   intro i
   cases hs : s i
-  · simpa only [hs, Bool.false_eq_true, if_false] using
+  · simpa only [hs, Bool.false_eq_true, ite_false] using
       isClosed_le (MvPolynomial.continuous_eval (f i)) continuous_const
-  · simpa only [hs, if_true] using
+  · simpa only [hs, ite_true] using
       isClosed_le continuous_const (MvPolynomial.continuous_eval (f i))
 
 omit [Fintype σ] in
@@ -46,7 +46,7 @@ theorem strict_signs_of_mem_weakSignRegion (f : ι → MvPolynomial σ ℝ) (s :
   intro i
   have hi := (Finset.prod_ne_zero_iff.mp hne) i (Finset.mem_univ i)
   have hwi := hx i
-  cases hs : s i <;> simp only [hs, Bool.false_eq_true, if_false, if_true] at hwi ⊢
+  cases hs : s i <;> simp only [hs, Bool.false_eq_true, ite_false, ite_true] at hwi ⊢
   · exact lt_of_le_of_ne hwi hi
   · exact lt_of_le_of_ne hwi (Ne.symm hi)
 
@@ -63,14 +63,14 @@ theorem polynomialWeakSignRegion_mem_nhds (f : ι → MvPolynomial σ ℝ) (s : 
     apply isOpen_iInter_of_finite
     intro i
     cases hi : s i
-    · simpa only [hi, Bool.false_eq_true, if_false] using
+    · simpa only [hi, Bool.false_eq_true, ite_false] using
         isOpen_lt (MvPolynomial.continuous_eval (f i)) continuous_const
-    · simpa only [hi, if_true] using
+    · simpa only [hi, ite_true] using
         isOpen_lt continuous_const (MvPolynomial.continuous_eval (f i))
   apply Filter.mem_of_superset (hopen.mem_nhds hs)
   intro y hy i
   have hi := hy i
-  cases hsi : s i <;> simp only [hsi, Bool.false_eq_true, if_false, if_true] at hi ⊢
+  cases hsi : s i <;> simp only [hsi, Bool.false_eq_true, ite_false, ite_true] at hi ⊢
   · exact hi.le
   · exact hi.le
 
@@ -86,7 +86,7 @@ theorem exists_barrier_localMax_with_signs (f : ι → MvPolynomial σ ℝ)
   have haw : a ∈ polynomialWeakSignRegion f s := by
     intro i
     have hi := ha i
-    cases hs : s i <;> simp only [hs, Bool.false_eq_true, if_false, if_true] at hi ⊢
+    cases hs : s i <;> simp only [hs, Bool.false_eq_true, ite_false, ite_true] at hi ⊢
     · exact hi.le
     · exact hi.le
   obtain ⟨b, hb, hbpos, hm⟩ := exists_barrier_localMax_mem (∏ i, f i) d hdeg ε hε

@@ -60,7 +60,7 @@ theorem card_strictPatterns_le_direct {ι σ : Type*} [Fintype ι] [Fintype σ]
     apply Finset.prod_ne_zero_iff.mpr
     intro i _
     have hi := ha s i
-    cases hsi : s.val i <;> simp only [hsi, Bool.false_eq_true, if_false, if_true] at hi
+    cases hsi : s.val i <;> simp only [hsi, Bool.false_eq_true, ite_false, ite_true] at hi
     · exact ne_of_lt hi
     · exact ne_of_gt hi
   obtain ⟨ε, hε, he⟩ := exists_common_positive_barrier P d a hane

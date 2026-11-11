@@ -70,7 +70,7 @@ theorem perturbation_signs (a t : ℝ) (ht : 0 < t)
   · have ha : a ≠ 0 := ne_of_lt hn
     have h := hsmall ha
     rw [abs_of_neg hn] at h
-    rw [signCode, if_pos hn]
+    rw [signCode, ite_eq_left hn]
     change a - t < 0 ∧ a + t < 0
     constructor <;> linarith
   · by_cases hz : a = 0
@@ -79,7 +79,7 @@ theorem perturbation_signs (a t : ℝ) (ht : 0 < t)
     · have hp : 0 < a := lt_of_le_of_ne (le_of_not_gt hn) (Ne.symm hz)
       have h := hsmall hz
       rw [abs_of_pos hp] at h
-      rw [signCode, if_neg hn, if_neg hz]
+      rw [signCode, ite_eq_right hn, ite_eq_right hz]
       change 0 < a - t ∧ 0 < a + t
       constructor <;> linarith
 

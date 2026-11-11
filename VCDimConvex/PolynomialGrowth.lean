@@ -35,7 +35,7 @@ theorem abs_eval_monomial_le (a : σ →₀ ℕ) (c : ℝ) (x : σ → ℝ)
   simp only [abs_pow]
   apply mul_le_mul_of_nonneg_left _ (abs_nonneg c)
   rw [← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun j _ => pow_nonneg (abs_nonneg _) _)
+  exact Finset.prod_le_prod₀ (fun j _ => pow_nonneg (abs_nonneg _) _)
     (fun j _ => pow_le_pow_left₀ (abs_nonneg _) (hx j) _)
 
 /-- A degree-d polynomial grows at most like R^d on the coordinate box. -/
