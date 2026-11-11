@@ -1,4 +1,6 @@
-import VCDimConvex.PolynomialPartialDerivative
+module
+
+public import VCDimConvex.PolynomialPartialDerivative
 
 /-!
 # A polynomial barrier with finitely many critical points
@@ -7,6 +9,8 @@ Subtracting a positive multiple of `1 + sum x_j^(2d+2)` from `P^2`
 forces the critical equations into the pure-power form. The resulting
 bound applies even to degenerate critical points.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

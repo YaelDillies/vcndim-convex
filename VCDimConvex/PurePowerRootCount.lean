@@ -1,6 +1,8 @@
-import VCDimConvex.FinitePolynomialEvaluation
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Data.Finsupp.Order
+module
+
+public import VCDimConvex.FinitePolynomialEvaluation
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Data.Finsupp.Order
 
 /-!
 # Counting roots of pure-power equations
@@ -10,6 +12,8 @@ vectors are spanned by monomials whose individual exponents are less than
 `q`. Interpolation on distinct points then bounds their number by `q^p`.
 No component bound, Bezout theorem, or nondegeneracy hypothesis is used.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

@@ -1,4 +1,6 @@
-import VCDimConvex.PolynomialGrowth
+module
+
+public import VCDimConvex.PolynomialGrowth
 
 /-!
 # Positive maxima of the barrier on closed regions
@@ -8,6 +10,8 @@ has negative barrier on its boundary. A positive maximum therefore lies
 inside both the box and any closed region whose boundary is contained in
 the polynomial zero set.
 -/
+
+public section
 
 namespace VCDimConvex
 

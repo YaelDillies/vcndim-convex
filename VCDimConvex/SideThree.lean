@@ -1,4 +1,6 @@
-import VCDimConvex.ConvexIndependentGeneral
+module
+
+public import VCDimConvex.ConvexIndependentGeneral
 
 /-!
 # VCₙ dimension at most 2 for convex sets in `ℝⁿ`
@@ -12,6 +14,8 @@ single family and three points exposed by multiples of one functional.
 If translates of a convex `C` shattered the grid, one of its points `q i` would lie in the hull of
 the others, and the translate cutting out all the others would contain `q i` too.
 -/
+
+public section
 
 namespace VCDimConvex
 

@@ -3,14 +3,18 @@ Copyright (c) 2026 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-import VCDimConvex.Mathlib.Combinatorics.SetFamily.VCDim
+module
+
+public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+public import VCDimConvex.Mathlib.Combinatorics.SetFamily.VCDim
 
 /-!
 # VC dimension of a set in a group
 
 This file defines the VC dimension of a set in a group as the VC dimension of its set of translates.
 -/
+
+@[expose] public section
 
 open scoped Pointwise
 

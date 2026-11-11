@@ -1,5 +1,7 @@
-import VCDimConvex.MinorIndependence
-import VCDimConvex.Minors
+module
+
+public import VCDimConvex.MinorIndependence
+public import VCDimConvex.Minors
 
 /-!
 # All-minor signs determine finite convex-hull membership
@@ -9,6 +11,8 @@ minor, and transfer the signs of its Cramer coefficients. The other rows are
 handled by preservation of span membership, itself certified by all minors.
 Thus no full-dimensionality or general-position hypothesis is needed.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

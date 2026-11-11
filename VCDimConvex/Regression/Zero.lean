@@ -1,6 +1,10 @@
-import VCDimConvex.Basic
+module
+
+public import VCDimConvex.Basic
 
 /-! The v2 zero-dimensional counterexample, using the actual FC definition. -/
+
+public section
 
 namespace VCDimConvex.Regression.Zero
 

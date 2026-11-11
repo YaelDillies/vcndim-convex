@@ -1,6 +1,8 @@
-import VCDimConvex.Basic
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import VCDimConvex.Basic
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Polynomial minors of an augmented additive array
@@ -14,6 +16,8 @@ The constant row has degree zero, so every minor has degree at most `D`,
 including the minors of size `D + 1`. No general-position hypothesis is used.
 Convex-hull membership recovery is proved separately in `MinorHullRecovery`.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

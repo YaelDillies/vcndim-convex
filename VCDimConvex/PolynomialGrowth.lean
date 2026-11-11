@@ -1,5 +1,7 @@
-import VCDimConvex.PolynomialBarrier
-import Mathlib.Topology.Order.Compact
+module
+
+public import VCDimConvex.PolynomialBarrier
+public import Mathlib.Topology.Order.Compact
 
 /-!
 # Explicit polynomial growth and the barrier on a box boundary
@@ -7,6 +9,8 @@ import Mathlib.Topology.Order.Compact
 Coefficient absolute values provide an elementary uniform bound on a box.
 This is enough to keep a positive maximum away from its boundary.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

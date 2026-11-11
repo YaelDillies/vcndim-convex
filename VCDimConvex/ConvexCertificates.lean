@@ -1,6 +1,8 @@
-import VCDimConvex.HullEncoding
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import VCDimConvex.HullEncoding
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Finite convex membership certificates in homogeneous coordinates
@@ -10,6 +12,8 @@ system, and Caratheodory supplies a positive certificate with independent
 columns and at most `D + 1` points. Original indices are retained, even when
 the configuration has repeated points or lies in a proper affine subspace.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

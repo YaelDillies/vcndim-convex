@@ -1,6 +1,8 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic
 
 /-!
 # Polynomial interpolation on finitely many distinct points
@@ -9,6 +11,8 @@ Coordinate differences separate points over any field. Products of these
 linear polynomials give the delta functions, so evaluation onto a finite
 set of distinct points is a surjective linear map.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

@@ -1,8 +1,10 @@
-import VCDimConvex.HullEncoding
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import VCDimConvex.HullEncoding
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Convexly independent subsets of a three-dimensional additive array
@@ -12,6 +14,8 @@ at most `R m` elements. The proof slices the grid into the layers `i 0 = j`. Two
 most `mu m` tails (a planar fibre bound, proved by exposing functionals that kill the layer offset),
 and a Cauchy–Schwarz count over the layers turns this into the bound on `V`.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

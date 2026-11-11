@@ -1,8 +1,10 @@
-import VCDimConvex.BoundGeneral
-import VCDimConvex.FCStatement
-import VCDimConvex.InfiniteDim
-import VCDimConvex.SideThree
-import VCDimConvex.LowDim
+module
+
+public import VCDimConvex.BoundGeneral
+public import VCDimConvex.FCStatement
+public import VCDimConvex.InfiniteDim
+public import VCDimConvex.SideThree
+public import VCDimConvex.LowDim
 
 /-!
 # A finite additive VC_n bound for convex sets
@@ -15,6 +17,8 @@ records the much smaller witnesses `3` for `n = 1` (`VCDimConvex.BoundOne`) and 
 (`VCDimConvex.Bound123`), a convex set in `ℝⁿ⁺²` of infinite VCₙ dimension
 (`VCDimConvex.InfiniteDim`), and the bound `2` in `ℝⁿ` (`VCDimConvex.SideThree`).
 -/
+
+public section
 
 namespace VCDimConvexFC
 

@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Convex.Basic
-import VCDimConvex.Basic
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import VCDimConvex.Basic
 
 /-!
 # A convex set in `ℝⁿ⁺²` of infinite `VCₙ` dimension
@@ -14,6 +16,8 @@ A lifted point `(q, ∑ⱼ qⱼ²)` lies strictly above the tangent hyperplane a
 itself, so it lies in `C` only if it is one of the generators. Hence the grid
 `x k j = (j eₖ, j²)`, translated by `y S = (α (d, S) eₙ, α (d, S)²)`, is shattered by `C`.
 -/
+
+@[expose] public section
 
 open Finset
 

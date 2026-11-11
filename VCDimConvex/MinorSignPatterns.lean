@@ -1,5 +1,7 @@
-import VCDimConvex.DirectSignCount
-import VCDimConvex.Minors
+module
+
+public import VCDimConvex.DirectSignCount
+public import VCDimConvex.Minors
 
 /-!
 # Counting all-minor sign patterns
@@ -8,6 +10,8 @@ This applies the direct polynomial sign count to the polynomial encoding of addi
 geometric assertion that minor signs determine convex-hull membership is proved separately in
 `MinorHullRecovery`.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

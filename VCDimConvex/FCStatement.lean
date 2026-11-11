@@ -1,4 +1,6 @@
-import VCDimConvex.BoundGeneral
+module
+
+public import VCDimConvex.BoundGeneral
 
 /-!
 # The exact pinned Formal Conjectures existence statement
@@ -8,6 +10,8 @@ The statement below is copied from
 `HasAddVCNDimAtMost` is the local copy in `VCDimConvex.Basic`. The proof uses only the local
 proved bound, not the conjecture declaration from the upstream file.
 -/
+
+public section
 
 namespace VCDimConvex
 

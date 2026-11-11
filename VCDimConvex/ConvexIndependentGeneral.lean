@@ -1,4 +1,6 @@
-import VCDimConvex.ConvexIndependentBound
+module
+
+public import VCDimConvex.ConvexIndependentBound
 
 /-!
 # Convexly independent subsets of an additive array in any dimension
@@ -11,6 +13,8 @@ also annihilates `u`, so the shared tails form an instance with one family fewer
 place of `W`. Once a single family is left, `W` is a hyperplane, and its annihilating functionals
 are proportional, so they expose at most two points. Sanyal's obstruction is not used.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

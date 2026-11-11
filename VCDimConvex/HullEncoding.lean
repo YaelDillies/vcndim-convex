@@ -1,5 +1,7 @@
-import VCDimConvex.Basic
-import Mathlib.Analysis.Convex.Independent
+module
+
+public import VCDimConvex.Basic
+public import Mathlib.Analysis.Convex.Independent
 
 /-!
 # Recover convex labels from an irredundant finite set
@@ -9,6 +11,8 @@ argument. Minimality removes redundant indices, including repeated points.
 The ambient convex set need not be closed or bounded. No estimate on the
 number of representatives is asserted here.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

@@ -1,4 +1,6 @@
-import VCDimConvex.PolynomialSignRegion
+module
+
+public import VCDimConvex.PolynomialSignRegion
 
 /-!
 # Direct polynomial sign counting
@@ -7,6 +9,8 @@ One common barrier has a positive local maximum for each realized strict
 sign word. Distinct words give distinct maxima, whose pure-power critical
 equations were counted algebraically. No hypersurface bound is assumed.
 -/
+
+public section
 
 namespace VCDimConvex
 

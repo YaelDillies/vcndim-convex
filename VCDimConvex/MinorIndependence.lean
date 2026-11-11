@@ -1,5 +1,7 @@
-import VCDimConvex.CramerSigns
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import VCDimConvex.CramerSigns
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # What all minor signs remember about linear systems
@@ -9,6 +11,8 @@ row-subset minors therefore preserve independence and membership in the span
 of any independent subfamily. This works for rectangular and rank-deficient
 ambient configurations; the nonsingular matrix is selected locally.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

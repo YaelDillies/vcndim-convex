@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Tactic
-import VCDimConvex.Mathlib.Combinatorics.Additive.VCDim
+module
+
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Tactic
+public import VCDimConvex.Mathlib.Combinatorics.Additive.VCDim
 
 /-!
 # Finite additive arrays and convex labels
@@ -12,6 +14,8 @@ VCₙ argument in `FCreportv1.html`, exploration 30. The additive VCₙ predicat
 is defined here with the same statement as `HasAddVCNDimAtMost` in Formal Conjectures
 (`FormalConjecturesForMathlib/Combinatorics/Additive/VCDim.lean`).
 -/
+
+@[expose] public section
 
 section VCNDim
 

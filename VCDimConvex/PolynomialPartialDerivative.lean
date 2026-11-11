@@ -1,9 +1,11 @@
-import VCDimConvex.PurePowerRootCount
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import VCDimConvex.PurePowerRootCount
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Formal partial derivatives and local extrema
@@ -12,6 +14,8 @@ The direct sign-count route only needs a weak degree estimate for partial
 derivatives. A one-coordinate restriction connects formal differentiation
 to the ordinary real derivative, avoiding a general Jacobian interface.
 -/
+
+public section
 
 namespace VCDimConvex
 

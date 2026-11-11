@@ -1,6 +1,8 @@
-import VCDimConvex.ConvexIndependentBound
-import VCDimConvex.LabelCount
-import VCDimConvex.Shattering
+module
+
+public import VCDimConvex.ConvexIndependentBound
+public import VCDimConvex.LabelCount
+public import VCDimConvex.Shattering
 
 /-!
 # Additive VC₂ dimension at most 123 for convex sets in ℝ³
@@ -10,6 +12,8 @@ independent set of at most `R 124` indices. Counting these subsets with a weight
 estimate, and the minor sign patterns with the direct polynomial sign count, leaves fewer labels
 than subsets of the grid. The Sanyal obstruction is not used.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

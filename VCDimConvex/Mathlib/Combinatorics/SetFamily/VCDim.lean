@@ -3,14 +3,18 @@ Copyright (c) 2025 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Lattice
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Lattice
 
 /-!
 # VC dimension
 
 This file defines the VC dimension of set families.
 -/
+
+@[expose] public section
 
 variable {α : Type*}
 

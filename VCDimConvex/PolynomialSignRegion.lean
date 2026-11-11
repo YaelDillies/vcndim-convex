@@ -1,5 +1,7 @@
-import VCDimConvex.BarrierMaximum
-import VCDimConvex.SignPatterns
+module
+
+public import VCDimConvex.BarrierMaximum
+public import VCDimConvex.SignPatterns
 
 /-!
 # Closed weak-sign regions and positive barrier maxima
@@ -8,6 +10,8 @@ Away from the zero set of the product, weak sign conditions are strict
 and give a neighbourhood. The compact-box maximum theorem thus supplies
 a local maximum with the required strict signs.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

@@ -1,5 +1,7 @@
-import VCDimConvex.MinorHullRecovery
-import VCDimConvex.MinorSignPatterns
+module
+
+public import VCDimConvex.MinorHullRecovery
+public import VCDimConvex.MinorSignPatterns
 
 /-!
 # Count convex labels by minor signs and representative subsets
@@ -7,6 +9,8 @@ import VCDimConvex.MinorSignPatterns
 An additive array is recorded by its minor sign vector together with a representative subset
 of indices. Equal minor signs give equal hull memberships, so the encoding is injective.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

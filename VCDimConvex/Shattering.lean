@@ -1,4 +1,6 @@
-import VCDimConvex.Basic
+module
+
+public import VCDimConvex.Basic
 
 /-!
 # From counting additive arrays to a VCₙ bound
@@ -11,6 +13,8 @@ gives the presentation with the translation coordinate last.
 The counting inequality is a hypothesis here. It is proved in `BoundOne`, `Bound123` and
 `BoundGeneral`.
 -/
+
+public section
 
 namespace VCDimConvex
 

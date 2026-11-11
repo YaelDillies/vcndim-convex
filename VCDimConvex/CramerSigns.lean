@@ -1,6 +1,8 @@
-import VCDimConvex.ConvexCertificates
-import VCDimConvex.SignPatterns
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import VCDimConvex.ConvexCertificates
+public import VCDimConvex.SignPatterns
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Cramer certificates and the signs of determinant ratios
@@ -11,6 +13,8 @@ determinants obtained by replacing one column. `MinorIndependence` and
 `MinorHullRecovery` supply row selection and consistency of the remaining
 rows for general lower-dimensional supports.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

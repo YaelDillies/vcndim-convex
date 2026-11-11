@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import VCDimConvex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import VCDimConvex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # A small counterexample to the convex additive-VC₂ bound in R3Euclidean
@@ -26,6 +28,8 @@ additive `VC₂` dimension is not at most one.
 
 All coordinates and halfspace coefficients in the certificate are integers.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

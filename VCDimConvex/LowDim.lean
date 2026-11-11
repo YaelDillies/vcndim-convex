@@ -1,4 +1,6 @@
-import VCDimConvex.BoundOne
+module
+
+public import VCDimConvex.BoundOne
 
 /-!
 # Small `VCₙ` dimension in `ℝⁿ` for `n ≤ 2`
@@ -7,6 +9,8 @@ In `ℝ¹`, the interval `[0, 1]` has `VC₁` dimension exactly `2`: its transla
 In `ℝ²` no convex set has `VC₂` dimension `2`: a shattered grid of side `2` would be four points
 shattered by translates, which `not_shatter_four` rules out.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

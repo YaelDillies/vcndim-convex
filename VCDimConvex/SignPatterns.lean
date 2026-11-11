@@ -1,7 +1,9 @@
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic
 
 /-!
 # Strict and ternary sign patterns
@@ -9,6 +11,8 @@ import Mathlib.Tactic
 Zero signs are removed by a perturbation with one extra variable and twice as many functions.
 Definitions quantify over all real inputs; no general-position assumption is imposed.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

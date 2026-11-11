@@ -1,6 +1,8 @@
-import VCDimConvex.Bound123
-import VCDimConvex.BoundOne
-import VCDimConvex.ConvexIndependentGeneral
+module
+
+public import VCDimConvex.Bound123
+public import VCDimConvex.BoundOne
+public import VCDimConvex.ConvexIndependentGeneral
 
 /-!
 # Additive VCₙ dimension at most `2^(2^(n+1)+2) - 1` for convex sets in `ℝ^(n+1)`
@@ -11,6 +13,8 @@ a quarter of the grid. Counting these subsets with the weights `1` and `2`, and 
 patterns with the direct polynomial sign count, leaves fewer labels than subsets of the grid. The
 Sanyal obstruction is not used.
 -/
+
+@[expose] public section
 
 namespace VCDimConvex
 

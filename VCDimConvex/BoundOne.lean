@@ -1,6 +1,8 @@
-import VCDimConvex.Basic
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import VCDimConvex.Basic
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-!
 # Additive VC dimension at most 3 for convex sets in ℝ²
@@ -14,6 +16,8 @@ and `y'` be the translates cutting out `{i, j}` and `{k, l}`. Depending on the q
 a convex combination of three points that should be inside `C`. When the two segments are
 parallel, an endpoint of one segment lies in the other.
 -/
+
+public section
 
 open Set
 
