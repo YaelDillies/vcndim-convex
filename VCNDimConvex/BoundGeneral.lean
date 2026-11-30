@@ -1,8 +1,9 @@
 module
 
-public import VCNDimConvex.Bound123
 public import VCNDimConvex.BoundOne
 public import VCNDimConvex.ConvexIndependentGeneral
+public import VCNDimConvex.LabelCount
+public import VCNDimConvex.Shattering
 
 /-!
 # Additive VCₙ dimension at most `2^(2^(n+1)+2) - 1` for convex sets in `ℝ^(n+1)`
@@ -19,6 +20,33 @@ Sanyal obstruction is not used.
 namespace VCNDimConvex
 
 open Finset
+
+/-! ### Weighted binomial counts -/
+
+/-- For `a ≤ b`, lowering the size of a subset raises its weight `a ^ |V| * b ^ (n - |V|)`. -/
+theorem weight_anti {a b n r s : ℕ} (hab : a ≤ b) (hrs : r ≤ s) (hs : s ≤ n) :
+    a ^ s * b ^ (n - s) ≤ a ^ r * b ^ (n - r) := by
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hrs
+  rw [show n - r = n - (r + t) + t by omega]
+  calc
+    a ^ (r + t) * b ^ (n - (r + t)) = a ^ r * b ^ (n - (r + t)) * a ^ t := by ring
+    _ ≤ a ^ r * b ^ (n - (r + t)) * b ^ t := by gcongr
+    _ = _ := by ring
+
+/-- A weighted binomial count of the subsets of size at most `K`. -/
+theorem card_filter_card_le_mul_weight_le {α : Type*} [Fintype α] [DecidableEq α] (K a b : ℕ)
+    (hab : a ≤ b) (hK : K ≤ Fintype.card α) :
+    (univ.filter fun V : Finset α => V.card ≤ K).card * (a ^ K * b ^ (Fintype.card α - K)) ≤
+      (a + b) ^ Fintype.card α := by
+  calc
+    _ = ∑ _V ∈ univ.filter fun V : Finset α => V.card ≤ K, a ^ K * b ^ (Fintype.card α - K) := by
+      simp
+    _ ≤ ∑ V ∈ univ.filter fun V : Finset α => V.card ≤ K,
+        a ^ V.card * b ^ (Fintype.card α - V.card) :=
+      sum_le_sum fun V hV => weight_anti hab (mem_filter.mp hV).2 hK
+    _ ≤ ∑ V : Finset α, a ^ V.card * b ^ (Fintype.card α - V.card) :=
+      sum_le_sum_of_subset (subset_univ _)
+    _ = (a + b) ^ Fintype.card α := Fintype.sum_pow_mul_eq_add_pow α a b
 
 /-! ### Density of the vertex bound -/
 

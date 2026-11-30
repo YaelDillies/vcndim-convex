@@ -2,14 +2,14 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 public import VCNDimConvex.BarrierMaximum
 public import VCNDimConvex.Basic
-public import VCNDimConvex.Bound123
 public import VCNDimConvex.BoundGeneral
 public import VCNDimConvex.BoundOne
+public import VCNDimConvex.BoundTwo
 public import VCNDimConvex.ConvexCertificates
-public import VCNDimConvex.ConvexIndependentBound
 public import VCNDimConvex.ConvexIndependentGeneral
 public import VCNDimConvex.CramerSigns
 public import VCNDimConvex.DirectSignCount
+public import VCNDimConvex.ExposingFunctionals
 public import VCNDimConvex.FinitePolynomialEvaluation
 public import VCNDimConvex.HullEncoding
 public import VCNDimConvex.InfiniteDim
@@ -25,6 +25,7 @@ public import VCNDimConvex.PolynomialPartialDerivative
 public import VCNDimConvex.PolynomialSignRegion
 public import VCNDimConvex.PurePowerRootCount
 public import VCNDimConvex.Regression.Counterexample
+public import VCNDimConvex.Regression.ShatterTwoByThree
 public import VCNDimConvex.Regression.Zero
 public import VCNDimConvex.Shattering
 public import VCNDimConvex.SideThree

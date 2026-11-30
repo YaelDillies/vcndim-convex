@@ -1,6 +1,6 @@
 module
 
-public import VCNDimConvex.ConvexIndependentBound
+public import VCNDimConvex.ExposingFunctionals
 
 /-!
 # Convexly independent subsets of an additive array in any dimension

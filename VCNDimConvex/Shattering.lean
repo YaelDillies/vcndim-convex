@@ -10,8 +10,7 @@ an `n`-dimensional grid realizes every label on an `(n + 1)`-dimensional
 array. We place the new translation coordinate first; permuting coordinates
 gives the presentation with the translation coordinate last.
 
-The counting inequality is a hypothesis here. It is proved in `BoundOne`, `Bound123` and
-`BoundGeneral`.
+The counting inequality is a hypothesis here. It is proved in `BoundOne` and `BoundGeneral`.
 -/
 
 public section
